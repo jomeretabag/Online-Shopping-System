@@ -8,11 +8,21 @@ function database(): PDO
         return $pdo;
     }
 
-    $host = getenv('SHOP_DB_HOST') ?: '127.0.0.1';
-    $name = getenv('SHOP_DB_NAME') ?: 'online_shopping_system';
-    $user = getenv('SHOP_DB_USER') ?: 'root';
-    $password = getenv('SHOP_DB_PASSWORD') ?: '';
-    $port = getenv('SHOP_DB_PORT') ?: '3307';
+    $localConfig = [];
+    $localConfigPath = __DIR__ . '/config.local.php';
+    if (is_file($localConfigPath)) {
+        $localConfig = require $localConfigPath;
+        if (!is_array($localConfig)) {
+            throw new RuntimeException('config.local.php must return a database settings array.');
+        }
+    }
+
+    $host = getenv('SHOP_DB_HOST') ?: ($localConfig['host'] ?? '127.0.0.1');
+    $name = getenv('SHOP_DB_NAME') ?: ($localConfig['name'] ?? 'online_shopping_system');
+    $user = getenv('SHOP_DB_USER') ?: ($localConfig['user'] ?? 'root');
+    $password = getenv('SHOP_DB_PASSWORD') ?: ($localConfig['password'] ?? '');
+    $defaultPort = in_array($host, ['127.0.0.1', 'localhost'], true) ? '3307' : '3306';
+    $port = getenv('SHOP_DB_PORT') ?: ($localConfig['port'] ?? $defaultPort);
 
     $pdo = new PDO(
         "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",

@@ -1,0 +1,8 @@
+<?php
+return [
+    'host' => 'MYSQL_HOST_FROM_HOSTING_CONTROL_PANEL',
+    'name' => 'MYSQL_DATABASE_NAME',
+    'user' => 'MYSQL_USERNAME',
+    'password' => 'MYSQL_PASSWORD',
+    'port' => '3306',
+];

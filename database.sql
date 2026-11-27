@@ -1,7 +1,3 @@
-CREATE DATABASE IF NOT EXISTS online_shopping_system
-    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE online_shopping_system;
-
 CREATE TABLE IF NOT EXISTS users (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
