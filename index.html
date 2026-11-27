@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase - Online Shopping System</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #090b24; color: #e5d9ed; overflow: hidden; }
+.presentation {
+    height: 100vh; width: 100%; position: relative;
+    background: radial-gradient(ellipse at 15% 5%, #49234e, transparent 45%),
+      radial-gradient(ellipse at 90% 15%, #382052, transparent 45%),
+      linear-gradient(135deg, #171633, #090b24);
+}
+.top-title {
+    position: absolute; top: 0; right: 5%; width: 75%; padding: 17px 10px;
+    text-align: center; background: #795b9a; color: white;
+    font-size: clamp(20px, 3.5vw, 43px); z-index: 3;
+}
+.slide { display: none; position: absolute; inset: 0; padding: 125px 5% 80px; animation: fade .5s ease; }
+.slide.active { display: flex; }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.content { width: 69%; position: relative; z-index: 2; }
+.heading { color: #4b83c5; font-size: clamp(30px, 4vw, 50px); margin-bottom: 12px; text-shadow: 2px 3px 4px black; }
+.subheading { color: #d5b8ca; font-size: clamp(21px, 2.8vw, 34px); margin: 12px 0; }
+.description { color: #c1b4d0; font-size: clamp(16px, 2vw, 25px); line-height: 1.5; max-width: 750px; text-align: center; margin: 0 auto 10px; }
+.checklist { list-style: none; width: fit-content; margin: 8px auto; color: #c9bdd5; font-size: clamp(16px, 2vw, 25px); line-height: 1.55; }
+.checklist li::before { content: "✓"; color: #d8c6e5; font-weight: bold; margin-right: 17px; }
+.visual {
+    position: absolute; right: 2%; top: 34%; width: 27%; padding: 15px;
+    background: linear-gradient(145deg,#30205c,#11152e); border: 2px solid #6755c8;
+    box-shadow: 0 0 25px #5040a9; border-radius: 10px;
+    transform: perspective(700px) rotateY(-8deg);
+}
+.store-icons { display: flex; justify-content: space-around; margin-bottom: 15px; gap: 5px; }
+.store-icons span { background: #244f9c; padding: 10px; border-radius: 8px; font-size: 22px; box-shadow: 0 0 10px #347cff; }
+.store-screen { background: #f4f1fa; color: #29274c; border-radius: 5px; padding: 14px; min-height: 190px; }
+.store-screen h3 { color: #51409a; margin-bottom: 12px; }
+.products { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+.product { background: #e2def2; border-radius: 5px; text-align: center; padding: 10px 3px; }
+.product span { font-size: 26px; }
+.product p { font-size: 10px; margin-top: 5px; }
+.product strong { font-size: 10px; color: #5743a0; }
+.cart { background: #ddd7f1; padding: 10px; border-radius: 5px; margin-top: 10px; font-size: 11px; }
+.navigation {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 18px; align-items: center; z-index: 5;
+}
+button { background: #795b9a; color: white; border: none; border-radius: 5px; padding: 10px 23px; cursor: pointer; font-size: 15px; }
+button:hover { background: #477fc0; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+#slideNumber { color: white; }
+@media(max-width:750px) {
+    .top-title { width: 90%; right: 5%; font-size: 19px; }
+    .slide { padding: 110px 6% 80px; }
+    .content { width: 100%; }
+    .visual { display: none; }
+    .description { text-align: left; }
+    .checklist { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="presentation">
+<div class="top-title">ShopEase: Online Shopping System</div>
+<section class="slide active">
+<div class="content">
+<h1 class="heading">Key Components</h1>
+<h2 class="subheading">1. Project Documentation</h2>
+<p class="description">ShopEase is an online shopping system that allows customers to browse products, add items to their cart, and purchase products conveniently through a website.</p>
+<ul class="checklist">
+<li>Project Overview</li><li>Problem Statement</li><li>Target Users</li><li>Wireframes</li><li>User Flow</li><li>Design Decisions</li><li>Final Prototype</li>
+</ul>
+</div>
+<div class="visual">
+<div class="store-icons"><span>🛍️</span><span>👕</span><span>👟</span><span>🛒</span></div>
+<div class="store-screen"><h3>ShopEase Store</h3><div class="products">
+<div class="product"><span>👕</span><p>T-Shirt</p><strong>₱299</strong></div>
+<div class="product"><span>👟</span><p>Shoes</p><strong>₱899</strong></div>
+<div class="product"><span>🎒</span><p>Bag</p><strong>₱499</strong></div>
+</div><div class="cart">🛒 Shopping Cart | View Products</div></div>
+</div>
+</section>
+<section class="slide">
+<div class="content">
+<h1 class="heading">Key Components</h1>
+<h2 class="subheading">2. Proposal Presentation</h2>
+<p class="description">ShopEase provides a convenient online shopping experience for customers, including:</p>
+<ul class="checklist">
+<li>Easy Product Browsing</li><li>Product Categories</li><li>Shopping Cart</li><li>Secure Checkout Concept</li><li>Order Management</li><li>User-Friendly Interface</li>
+</ul>
+</div>
+<div class="visual">
+<div class="store-icons"><span>🔍</span><span>🛍️</span><span>💳</span><span>📦</span></div>
+<div class="store-screen"><h3>Our Shopping Features</h3><div class="products">
+<div class="product"><span>📱</span><p>Gadgets</p></div><div class="product"><span>👗</span><p>Fashion</p></div><div class="product"><span>⌚</span><p>Accessories</p></div>
+</div><div class="cart">Explore products and shop easily!</div></div>
+</div>
+</section>
+<section class="slide">
+<div class="content">
+<h1 class="heading">Key Components</h1>
+<h2 class="subheading">3. Design Justification</h2>
+<p class="description">ShopEase uses Human-Computer Interaction (HCI) principles to provide a simple and convenient shopping experience, including:</p>
+<ul class="checklist">
+<li>Simple and Organized Layout</li><li>Easy Navigation</li><li>Product Visibility</li><li>Readable Text and Colors</li><li>User-Friendly Experience</li><li>Consistent Design</li>
+</ul>
+</div>
+<div class="visual">
+<div class="store-icons"><span>🎨</span><span>🧭</span><span>👤</span><span>⭐</span></div>
+<div class="store-screen"><h3>ShopEase Design</h3><div class="products">
+<div class="product"><span>🏠</span><p>Home</p></div><div class="product"><span>🔎</span><p>Search</p></div><div class="product"><span>🛒</span><p>Cart</p></div>
+</div><div class="cart">Simple • Accessible • Convenient</div></div>
+</div>
+</section>
+<section class="slide">
+<div class="content">
+<h1 class="heading">Key Components</h1>
+<h2 class="subheading">4. Question and Answer Session</h2>
+<p class="description">Be prepared to answer questions from stakeholders about the ShopEase online shopping system. Confidently explain the features, functionality, user experience, and design decisions made throughout the project.</p>
+</div>
+<div class="visual">
+<div class="store-icons"><span>❓</span><span>💬</span><span>🛍️</span><span>✓</span></div>
+<div class="store-screen"><h3>Thank You!</h3><p>ShopEase: Online Shopping System</p><div class="cart">Any Questions?<br><br>Thank you for your attention!</div></div>
+</div>
+</section>
+<div class="navigation">
+<button id="prevBtn" onclick="changeSlide(-1)">Previous</button>
+<span id="slideNumber">1 / 4</span>
+<button id="nextBtn" onclick="changeSlide(1)">Next</button>
+</div>
+</div>
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const number = document.getElementById("slideNumber");
+const prev = document.getElementById("prevBtn");
+const next = document.getElementById("nextBtn");
+function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    slides[index].classList.add("active");
+    number.textContent = (index + 1) + " / " + slides.length;
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+}
+function changeSlide(direction) {
+    currentSlide = Math.max(0, Math.min(slides.length - 1, currentSlide + direction));
+    showSlide(currentSlide);
+}
+document.addEventListener("keydown", function(event) {
+    if(event.key === "ArrowRight") changeSlide(1);
+    if(event.key === "ArrowLeft") changeSlide(-1);
+});
+showSlide(currentSlide);
+</script>
+</body>
+</html>
